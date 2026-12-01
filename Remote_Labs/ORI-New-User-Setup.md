@@ -10,14 +10,28 @@ They should provide a public key and a username, which might be their callsign. 
 ssh ori-west.local
 su pi
 ```
-from a local host. Or, if out and about,
+and/or
+```
+ssh ori-south.local
+su pi
+```
+from a local host, as applicable depending on which lab(s).
+
+Or, if out and about,
 ```
 ssh -p 7322 sandiego.openresearch.institute
 su pi
 ```
+and/or
+```
+ssh -p 7422 littlerock.openresearch.institute
+su pi
+```
+as applicable.
+
 Note that the host you log in from will need to have certificate credentials for SSH; password logins are disabled. You can use your own username (if you can ```sudo```) instead of pi. You may have to add ```-i path/to/credentials``` if the defaults aren't right.
 
-### Create a new user on the Raspberry Pi
+### Create a new user on the Raspberry Pi(s)
 ```
 sudo adduser callsign
 ```
@@ -257,10 +271,21 @@ They should provide a Wireguard-style public key. We assign them a sequential IP
 ```
 ssh pi@ori-west.local
 ```
-from a local host. Or, if out and about,
+and/or
+```
+ssh pi@ori-south.local
+```
+from a local host, as applicable.
+
+Or, if out and about,
 ```
 ssh -p 7322 pi@sandiego.openresearch.institute
 ```
+and/or
+```
+ssh -p 7422 pi@littlerock.openresearch.institute
+```
+
 Note that the host you log in from will need to have certificate credentials for SSH; password logins are disabled. You can use your own username (if you can ```sudo```) instead of pi. You may have to add ```-i path/to/credentials``` if the defaults aren't right.
 
 ### Stop Wireguard

@@ -1,6 +1,6 @@
 # Setting Up for Remote Access to ORI Labs
 
-Revised 2026-07-28 kb5mu
+Revised 2026-11-28 kb5mu
 
 * [Description of the Network](#description-of-the-network)
 * [Ways to Access the Private LAN](#ways-to-access-the-private-lan)
@@ -30,7 +30,8 @@ It has an installation of Xilinx Vivado, though we have not been using it for Vi
 enabled for Remote Desktop access, and hosts two DVB-S2 satellite receivers on PCIe cards.
 
 At each lab, an extremely powerful PC is connected only to the LAN.
-In San Diego, it is named `Chonc`; in Little Rock, `Chubb`. It features
+In San Diego, it is named `Chonc`; originally in Little Rock but now physically
+in San Diego, `Chubb`. It features
 a 3970X Threadripper processor with 32 cores (64 threads), many lanes of PCIe
 interconnect, 256GB of RAM, a 32TB disk array with double parity protection, dual
 10GB Ethernet ports, and a Nvidia GEForce RTX 3080 graphics card. The operating
@@ -54,42 +55,60 @@ in the San Diego lab.
 * An Ubuntu 22.04.5 virtual machine named `chococat` is set up in the San Diego
 lab for FPGA development
 using Xilinx Vivado. This VM auto-starts when Chonc boots, so it should generally
-always be running. It is connected to a Xilinx ZC706 via two USB serial ports,
-one connected to the JTAG port and the other connected to the UART port. The ZC706
-is also connected to the lab LAN, and hosts an Analog Devices ADRV9371 transceiver
-development board. Primary disk storage for chococat is provided by a dedicated
+always be running. It is connected to a Xilinx VCK190 via one quad-port USB serial
+adapter and three Ethernet ports on the lab LAN. The VCK190's power supply is
+plugged in to a remote power switch, enabling it to be power cycled for a full
+reboot or turned off when not in use.
+Currently the VCK190 does not have a radio board attached.
+Primary disk storage for chococat is provided by a dedicated
 NVMe SSD for near-native performance on disk-intensive development tasks.
 
 * Another Ubuntu 22.04.5 virtual machine named `keroppi` is also set up in the
 San Diego lab for FPGA development using Xilinx Vivado. This VM also auto-starts
 when Chonc boots, so it should generally always be running. It is connected to a
-Xilinx ZCU106 via five USB serial ports, one connected to the JTAG port and the
-other four connected to UART ports. At times an ADALM Pluto SDR is also connected.
-The ZCU106 is also connected to the lab LAN. Primary disk storage for keroppi
+Xilinx ZCU102 via five USB serial ports, one connected to the JTAG port and the
+others on a quad UART port. At times an ADALM Pluto SDR is also connected.
+The ZCU102 is also connected to the lab LAN. Primary disk storage for keroppi
 is provided by a dedicated NVMe SSD for near-native performance on disk-intensive
 development tasks.
 
 * An Ubuntu 20.04.2 virtual machine named `chonc-a` is set up in the San Diego
 lab for general Linux use. This VM does not auto-start when Chonc boots.
 
-* An Ubuntu 22.04.5 virtual machine named `mymelody` is set up in the Little Rock
-lab for FPGA development using Xilinx Vivado. This VM auto-starts when Chubb boots,
-so it should generally always be running. It is used with a Xilinx ZCU102 through
+* An Ubuntu 22.04.5 virtual machine named `mymelody` is set up on the Little Rock
+server for FPGA development using Xilinx Vivado. This VM auto-starts when Chubb boots,
+so it should generally always be running. It is used with the Xilinx ZCU102 through
 the LAN, but not connected directly to it. Primary disk storage for mymelody
 is provided by a dedicated NVMe SSD for near-native performance on disk-intensive
 development tasks.
 
-* An Ubuntu 20.04 virtual machine named `chubb-xxl` is set up in the Little Rock lab
-for general Linux use. It is configured with the maximum number of cores (31) and a
-large RAM allocation (144GB), so it should be quite fast at tasks that are not
-disk-intensive. It has only 200GB of disk
-storage allocated for general use, but the `/tools` directory is allocated on the
-main disk array and has disk space limited only by the total array size (32TB).
-The idea is the `/tools` contains installations of large development toolchains
+* An Ubuntu 26.04.1 virtual machine named `lovelymocha` is set up on the Little Rock
+server for other projects, including testing with the newer Ubuntu release. This VM
+auto-starts when Chubb boots, so it should generally always be running.
+Primary disk storage for lovelymocha is provided by a dedicated NVMe SSD for
+near-native performance on disk-intensive development tasks.
+
+* On each server, a `/tools` directory is allocated on the
+main disk array, with disk space limited only by the total array size (32TB),
+but shared with other uses.
+The idea is that `/tools` contains installations of large development toolchains
 (such as Xilinx Vitis/Vivado) that can be shared among a number of Linux VMs.
+
+* On Chonc (but not currently on Chubb), a `/big` directory is allocated on the
+main disk array, with disk space limited only by the total array size (32TB)
+but shared with other uses.
+The idea here is that users, whose home directories take up space on the
+dedicated NVMe drive, can easily save large directories not currently in
+speed-critical use to `/big`, and easily restore them to fast NVMe storage
+if needed.
 
 * Additional virtual machines can be set up at will for any specific need. They can
 share resources, and can be started and stopped as needed.
+
+In addition to the FPGA development boards listed above, the San Diego lab has a
+Xilinx ZC706 that can be connected to a VM via five USB serial ports, one
+connected to the JTAG port and the other four connected to a quad UART. The ZC706
+can also be connected to the lab LAN.
 
 Equipment on the LAN is not directly accessible from the Internet, but each item
 has a domain name that resolves to its local address on the LAN. For example, the
@@ -106,7 +125,7 @@ You can mix and match these methods. In each case there will be some things you 
 
 ### 1. Access Using SSH
 
-SSH ("secure shell") is a program originally intended for login to a terminal session on  a remote computer, over a single encrypted TCP connection. Used this way, you can use SSH to log in to the Raspberry Pi. While running on the Pi, or any other computer or virtual machine on either LAN, you have direct access to everything on both LANs.
+SSH ("secure shell") is a program originally intended for login to a terminal session on  a remote computer, over a single encrypted TCP connection. Used this way, you can use SSH to log in to the Raspberry Pi on either lab's LAN. While running on the Pi, or any other computer or virtual machine on either LAN, you have direct access to everything on both LANs.
 
 That single TCP connection doesn't have to be a login session on the Raspberry Pi. It can be configured to run any program on the Pi. In particular, it can be set to run SSH on the Pi and connect to another computer on the LAN. That session, in turn, can be a terminal login session or anything else. Using this capability to create a terminal login session, you can log on to any computer or VM on the private LANs, or to any development board that's currently configured to support SSH logins.
 
@@ -120,6 +139,8 @@ ssh configname
 ```
 on your local terminal.
 
+More on SSH later in this document.
+
 ### 2. Access Using Wireguard
 
 Wireguard is a relatively new way to implement virtual private networks (VPN). Instead of creating a few specific connections, it simulates a network interface on your local computer that is somehow magically connected to the remote network. You don't need to know in advance what ports will need to be connected, and it handles UDP as well as TCP connections.
@@ -132,6 +153,7 @@ Much of what you can do with the VPN can also be done with SSH, but not everythi
 
 Running programs that need access to remote resources can also be much easier with the Wireguard VPN. For instance, programs like Microsoft Remote Desktop can access the various Windows desktops without any special setup on your end.
 
+More on Wireguard later in this document.
 
 ## Description of the Network
 
@@ -141,7 +163,7 @@ The Raspberry Pi ori-south, the Unraid server Chubb, and all the network-capable
 
 Everything on the network is assigned a static IP address. These addresses are in the 10.73.1.x block in San Diego and the 10.73.2.x block in Little Rock. These addresses are not directly routable on the Internet. All access to the private LAN from outside the labs is mediated by one of the Raspberry Pis, known by the domain name `sandiego.openresearch.institute` or `littlerock.openresearch.institute` respectively. These domain names go through a dynamic IP provider so that sandiego.openresearch.institute or littlerock.openresearch.institute will always refer to the Raspberry Pi at the corresponding lab, even if the local ISP changes its IP address.
 
-Even though the equipment is not directly accessible on the Internet, each item has a DNS host name so you don't need to know the individual IP addresses. All the names for equipment in the San Diego lab look like `thing.sandiego.openresearch.institute`, where `thing` is a memorable name for the equipment, usually its model number for test equipment or the host name for computers and virtual machines. If you're running on one of the lab computers, you can abbreviate these names to just `thing` (because they're listed in _/etc/hosts_ or _C:\Windows\System32\drivers\etc\hosts_ as applicable). VMs on the lab PC can support the same shortcut. Likewise, names in the Little Rock lab look like `thing.littlerock.openresearch.institute` and have similar abbreviations. The idea here is that a test script can be written using the abbreviated names, and that script can run without modification in either lab.
+Even though the equipment is not directly accessible on the Internet, each item has a DNS host name so you don't need to know the individual IP addresses. All the names for equipment in the San Diego lab look like `thing.sandiego.openresearch.institute`, where `thing` is a memorable name for the equipment, usually its model number for test equipment or the host name for computers and virtual machines. If you're running on one of the lab computers, you can abbreviate these names to just `thing` (because they're listed in _/etc/hosts_ or _C:\Windows\System32\drivers\etc\hosts_ as applicable). VMs on the lab PC can support the same shortcut. Likewise, names on the Little Rock LAN look like `thing.littlerock.openresearch.institute` and have similar abbreviations. The idea here is that a test script can be written using the abbreviated names, and that script can run without modification in either lab.
 
 The XS708T Ethernet switch in San Diego is capable of being set up to monitor packets flowing through it by copying those packets to another port for capture. Check with the lab managers [sandiego-lab@openresearch.institute](mailto:sandiego-lab@openresearch.institute) if you need this capability. It is also capable of creating virtual LANs within the lab.
 
@@ -163,7 +185,8 @@ If you need access from multiple computers, you can either copy the key pair to 
 
 Then, email your **public** key (not your private key!) to [remote-labs@openresearch.institute](mailto:remote-labs@openresearch.institute) and request SSH access, specifying your callsign (preferably) or other username you want to use. If you followed the procedure above, the file to send is `~/.ssh/id_rsa_ori.pub`. Your request will be processed as soon as we can. If you need to set up multiple keys, please request them all at once. They will all access the same user account, unless you specify otherwise.
 
-Once your login is set up, you will be able to use your SSH client to access the system. You need to give it your user name (usually your callsign), the name of the private key file corresponding to the public key file you sent in (unless it's the default one), and the non-standard SSH port number we use, 7322. Exact procedures will vary for GUI SSH clients. The following are the procedures for standard command line SSH clients.
+Once your login is set up, you will be able to use your SSH client to access the system. You need to give it your user name (usually your callsign), the name of the private key file corresponding to the public key file you sent in (unless it's the default one), and the non-standard SSH port number we use, 7322 for San Diego or 7422 for Little Rock.
+Exact procedures will vary for GUI SSH clients. The following are the procedures for standard command line SSH clients.
 
 You can put that all on one long command line if you don't mind the typing:
 ```
@@ -183,13 +206,15 @@ Host ori-west
 
 # Connect directly to the remote lab's Raspberry Pi in Little Rock.
 # This stanza also enables the Host entries below with ProxyJump settings.
+# Note the port number is different; this is because at present both
+# San Diego and Little Rock are hosted at the same routable IP address.
 Host ori-south
 	HostName littlerock.openresearch.institute
 	User w1abc
 	IdentityFile ~/.ssh/id_rsa_ori
-	Port 7322
+	Port 7422
 
-# Connect to the FPGA development Linux VPN. Works for terminal or VNC.
+# Connect to a FPGA development Linux VPN. Works for terminal or VNC.
 Host chococat
     HostName chococat.sandiego.openresearch.institute
     User w1abc
@@ -207,7 +232,7 @@ Host chonc-a
 	ProxyJump ori-west
 #	LocalForward 5973 chonc-a:59xx # uncomment and set xx to use VNC
 
-# Connect to the Windows VM with the GPU. Works for terminal or RDP.
+# Connect to the Windows VM. Works for terminal or RDP.
 Host chonc-win10
     HostName chonc-win10.sandiego.openresearch.institute
     User w1abc
@@ -224,6 +249,16 @@ Host aperture
     Port 22
     ProxyJump ori-west
 	LocalForward 23389 aperture:3389
+
+# Connect to a FPGA development Linux VPN. Works for terminal or VNC.
+Host mymelody
+    HostName mymelody.littlerock.openresearch.institute
+    User w1abc
+    IdentityFile ~/.ssh/id_rsa_ori
+    Port 22
+	ProxyJump ori-south
+#	LocalForward 5973 mymelody:59xx # uncomment and set xx to use VNC
+
 ```
 
 With that in the config file, your command line is much easier, like this:
@@ -258,7 +293,7 @@ We will need to work out a way to ensure that lab users don't interfere with eac
 
 ## Preparations for Wireguard VPN Access
 
-This method is probably optional, but recommended. Wireguard works great for most things; a few things may require SSH instead.
+This method is probably optional, but recommended. Wireguard works great for most things; a few things may require SSH instead. And vice versa.
 
 To make the equipment in the lab act like part of your own network, you first need to install the Wireguard client program on your computer. See [Wireguard Installation](https://www.wireguard.com/install/) for more info on this. It's easy to install on almost any kind of computer.
 
@@ -276,9 +311,10 @@ wg genkey > private_key
 wg pubkey < private_key > public_key
 ```
 
-Then, email your **public** key (not your private key!) to [remote-labs@openresearch.institute](mailto:remote-labs@openresearch.institute) and request Wireguard access. Your request will be processed as soon as we can. If you need to set up multiple keys, please request them all at once.
+Then, email your **public** key (not your private key!) to [remote-labs@openresearch.institute](mailto:remote-labs@openresearch.institute) and request Wireguard access. Your request will be processed as soon as we can. If you need to set up multiple keys, please request them all at once. If you want to access the remote lab via Wireguard from more than one computer, you
+will need to set up a separate key for each.
 
-We will send you a configuration file, `oriremote.conf`, which is set up to connect you to both labs simultaneously. It will look something like this:
+We will send you a configuration file, `oriremote.conf`, which is set up to connect you to both labs simultaneously. You can also find it in the repo. It will look something like this:
 
 ```
 [Interface]  
@@ -587,7 +623,7 @@ chococat.sandiego.openresearch.institute:5923
 ```
 Set the Color depth to "True Color (32 bpp)". Set the Quality to what you want, I suggest "Best (slowest)" unless your Internet connection is slow.
 
-Now go to the "SSH Tunnel" tab. Click "Enable SSH tunnel" and choose "Custom". Next to Custom enter `sandiego.openresearch.institute:7322` or `littlerock.openresearch.institute:7322`, whichever is applicable. Under "SSH Authentication", fill in your remote lab user name (maybe your callsign) for Username, and select "Public key (automatic)".
+Now go to the "SSH Tunnel" tab. Click "Enable SSH tunnel" and choose "Custom". Next to Custom enter `sandiego.openresearch.institute:7322` or `littlerock.openresearch.institute:7422`, whichever is applicable. Under "SSH Authentication", fill in your remote lab user name (maybe your callsign) for Username, and select "Public key (automatic)".
 
 Save the profile.
 
