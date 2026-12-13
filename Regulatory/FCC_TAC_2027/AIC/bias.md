@@ -66,6 +66,8 @@ Statistical Bias is systematic model errors from overly simple assumptions about
 
 
 
+The 3GPP study of machine learning in the radio network was approved in September 2020. The follow-on specification work is listed under Release 18. The work package for Release 18 was endorsed in 2021 and was frozen in June 2024. This release introduced AI and Machine Learning frameworks for the air interface and NG-RAN, and also studied machine learning on the radio link itself. Field trials addressed relatively narrow use cases such as energy-saving thresholds and application classification. The 2024 survey says earlier convolutional and recurrent models "precision is insufficient to serve a network scheduling application." Vendors did ship their own automation before Release 18. Much of these automations are rules-based, and not AI/ML. Automated and learned are distinct categories. 
+
 
 ## Second Clause
 
@@ -92,9 +94,11 @@ Routing Paper Compared to Stanford Streaming Experiment
 | Result | New design beats old design, inside the simulator | Scheme rankings came out qualitatively different from emulation, in "a more muddled picture" |
 
 
-One or two papers is not the entire field, but the routing paper is an example of a common practice. The use of synthetic or emulated data to train wireless and wireline networking models is common because of the difficulty of collecting enough diverse labelled data to successfully train a model at all. One or two papers can't represent the field or all network operators, but the survey article "A Survey on Deep Learning for Cellular Traffic Prediction," Intelligent Computing, vol. 3, Article 0054, published January 5, 2024. DOI 10.34133/icomputing.0054 explains that this field lacks benchmarks entirely. This makes developing reliable network models and discerning recommendations more difficult than if standardized benchmarks existed.
+One or two papers is not the entire field, but the routing paper is an example of a common practice. The use of synthetic or emulated data to train wireless and wireline networking models is common because of the difficulty of collecting enough diverse labelled data to successfully train a model at all. One or two papers can't represent the field or all network operators, but the survey article "A Survey on Deep Learning for Cellular Traffic Prediction," Intelligent Computing, vol. 3, Article 0054, published January 5, 2024. DOI 10.34133/icomputing.0054 explains that this field lacks cellular traffic prediction benchmarks entirely. This makes developing reliable network models and discerning recommendations more difficult than if standardized benchmarks existed.
 
+3GPP Release 18 AI/ML frameworks covered areas like channel state information, compression/prediction, beam management, and positioning. 
 
+Networks trained on urban versus rural or suburban channel maps can end up biased. A model that compresses or predicts channel conditions learns from channel data, and channels in a dense city and across open farmland are physically different. So the air-interface work is where this example has technical roots, and not so much in the traffic-forecasting literature.
 
 ## Recommendations 
 
