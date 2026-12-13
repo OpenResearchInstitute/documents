@@ -14,7 +14,7 @@ In this chapter, 'neural network models' is read as machine learning models gene
 
 ## Relevance and High-Level Context
 
-### Is Bias a Compelling Issue in AI? 
+### Is Bias a Compelling Issue in AI? Why Should We Care?
 
 Yes, because bias is a compelling issue in all human activity, including computing. The following examples are evidence for taking bias in AI/ML telecommunications networks seriously. The examples in this section outline the scope of the effects directly relevant to public communications networks. 
 
@@ -67,7 +67,33 @@ Statistical Bias is systematic model errors from overly simple assumptions about
 
 
 
-## How?
+## Second Clause
+
+`How might such models potentially bias decision-making as it may affect network traffic management and overall system reliability?`
+
+Let's consider a Tale of Two Models to illustrate an answer to this question. We have a Routing Paper, "Quality, Reliability, Security and Robustness in Heterogeneous Systems" (Qshine 2018, Ho Chi Minh City, December 3 to 4, 2018), Springer, 2019. DOI 10.1007/978-3-030-14413-5_2. This is a model trained and tested entirely in simulation, or "Math Land". Then, we have the Stanford Streaming Experiment, "Learning in situ: a randomized experiment in video streaming," 17th USENIX Symposium on Networked Systems Design and Implementation (NSDI 20), February 2020, pp. 495–511. This experiment uses real network data. 
+
+Inside a simulator you only have the world you built. If that world has smooth synthetic traffic, your model may never meet a burst. It would be like playing a video game where all your opponents score average damage, never ambush you, and don't work together. When a model trained in simulation encounters real-world ~~opponents~~ customers, it can perform poorly and not be worth the complexity, which is what we see in the Routing Paper. The authors trained their own winning scheme in emulation instead of on live data. They then called its real-world performance "horrible", though the paper gives no numbers for it. The training environment (training bias) is the cause of the disappointing performance.
+
+The Stanford Streaming Experiment shows what happens when the opponents are playing for keeps. The contrast between these models shows who takes the critical hits. It's the people on slow connections. How bad was the harm? It's in the long tail. Connections under 6 megabits per second were 14% of viewing time but 83% of stalls. When you back out and look at the entire population, only 4% of streams stalled at all. An average over everyone hides the group where nearly all the failures happen. Detecting a difference takes a lot of data. Roughly two stream-years are needed to tell apart schemes that differ by 15%. A short trial can't show that a system does no harm. It's not enough to just train on real data. You have to have enough diverse data. 
+
+The Routing Paper illustrates statistical bias. There are simplified traffic assumptions in the synthesized data set. The Stanford Streaming Experiment illustrates training bias (the training world differs from the deployment world) plus a measurement problem (averages and small samples).
+
+Routing Paper Compared to Stanford Streaming Experiment
+
+| | Routing paper (R15.9), "MathLand" | Stanford streaming experiment (R13.7) | 
+| --- | --- | --- |
+| Core Task | Choosing routes in a network | Choosing video quality over a network |
+| Where it was Tested | a simulator, one 24-node topology | The live Internet, 38.6 years of video to 63,508 users | 
+| Traffic | Generated from formulas, exponential packet gaps | Whatever real viewers' connections did |
+| Compared Against | One other learned agent | Five schemes, including a simple rule-based one and a simulation-trained learned one |
+| Assignment | not applicable | Randomized and blinded per session |
+| Reported Uncertainty | Mean of 10 runs | Confidence intervals, based on data |
+| Result | New design beats old design, inside the simulator | Scheme rankings came out qualitatively different from emulation, in "a more muddled picture" |
+
+
+One or two papers is not the entire field, but the routing paper is an example of a common practice. The use of synthetic or emulated data to train wireless and wireline networking models is common because of the difficulty of collecting enough diverse labelled data to successfully train a model at all. One or two papers can't represent the field or all network operators, but the survey article "A Survey on Deep Learning for Cellular Traffic Prediction," Intelligent Computing, vol. 3, Article 0054, published January 5, 2024. DOI 10.34133/icomputing.0054 explains that this field lacks benchmarks entirely. This makes developing reliable network models and discerning recommendations more difficult than if standardized benchmarks existed.
+
 
 
 ## Recommendations 
