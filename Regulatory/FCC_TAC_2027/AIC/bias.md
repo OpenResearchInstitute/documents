@@ -58,6 +58,16 @@ Confirmation Bias comes from an individual or group repeatedly selecting the alg
 
 Statistical Bias is systematic model errors from overly simple assumptions about the data, the sampling rate, the data type used to represent the values, or a lack of resolution or accuracy in the labeling. A model with little algorithmic and/or little training bias can have statistical bias. Statistical bias alone can cause an otherwise good model to fail. 
 
+## First Clause
+
+`How are neural networks models being applied to traffic pattern prediction and network resiliency`
+
+
+
+
+## How?
+
+
 ## Recommendations 
 
 1. Adapt your product or service for an AI-aware world.
