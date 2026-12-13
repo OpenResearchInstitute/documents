@@ -10,6 +10,8 @@ The question is compound sentence. It's a union of two independent clauses. The 
 
 There is value in carefully considering these questions independently.
 
+In this chapter, 'neural network models' is read as machine learning models generally, and not exclusively neural network models. There are telecommunications automations that do not learn but have the same bias as models that do learn. Some examples are discussed below.   
+
 ## Relevance and High-Level Context
 
 ### Is Bias a Compelling Issue in AI? 
