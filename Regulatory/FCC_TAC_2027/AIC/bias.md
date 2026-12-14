@@ -10,7 +10,7 @@ The question is compound sentence. It's a union of two independent clauses. The 
 
 There is value in carefully considering these questions independently.
 
-In this chapter, 'neural network models' is read as machine learning models generally, and not exclusively neural network models. There are telecommunications automations that do not learn but have the same bias as models that do learn. Some examples are discussed below.   
+In this chapter, 'neural network models' is read as machine learning models generally, and not exclusively neural network models. There are telecommunications automations that do not learn but have the same bias as models that do learn. 
 
 ## Relevance and High-Level Context
 
@@ -64,10 +64,60 @@ Statistical Bias is systematic model errors from overly simple assumptions about
 
 `How are neural networks models being applied to traffic pattern prediction and network resiliency`
 
+For traffic prediction and resiliency, machine learning is doing three jobs. First, forecasting traffic. Second, steering traffic and equipment using those forecasts. And, third, watching for faults. Machine learning is also used in signal processing, on the radio link itself. That is outside this question, but we draw on it in the second clause, because it is where the standards body has tested what happens when a model leaves the environment it was trained in.
 
+In networks carrying real customers today, the role of machine learning is narrow. A model predicts or classifies, and a conventional, rule-based mechanism acts on the result. The published operator trials cover two uses, saving energy and recognizing applications. The cellular standards added support for three uses in 2024. Everything more ambitious that we found, including models that route or schedule traffic directly, has been tested in simulation or on recorded data, not on a network in service.
 
-The 3GPP study of machine learning in the radio network was approved in September 2020. The follow-on specification work is listed under Release 18. The work package for Release 18 was endorsed in 2021 and was frozen in June 2024. This release introduced AI and Machine Learning frameworks for the air interface and NG-RAN, and also studied machine learning on the radio link itself. Field trials addressed relatively narrow use cases such as energy-saving thresholds and application classification. The 2024 survey says earlier convolutional and recurrent models "precision is insufficient to serve a network scheduling application." Vendors did ship their own automation before Release 18. Much of these automations are rules-based, and not AI/ML. Automated and learned are distinct categories. 
+That gap between what is studied and what is running is the main finding of this section. It matters for the second clause, because the risks of a model depend on where it was tested and on what.
 
+### How we read the question
+
+"Neural network models." We read this as machine learning models generally. At least one deployed example in our sources is not a neural network (R13.4), and operators use whichever kind of model works. "Regular" automation that does not use machine learning can produced biased results as well.
+
+"Network resiliency." We tie this to the Commission's own definitions, including the outage definition in its reporting rules (R1.1) and its strategic objective on resiliency and rapid restoration (R5.3). Resiliency has two directions here. Models can be used for resiliency, by predicting and locating faults. Models can also become something resiliency depends on. This section covers the first. The second belongs with the second clause and with ORI's supply-chain paper.
+
+"Being applied." We sort evidence into four levels. Has the application been written into a standard? Tried by an operator on a live network? Tested on data recorded from a real network? Or tested only in simulation?
+
+### What is actually in use?
+
+| Job | What Does it Do? | Evidence | Evidence Level |
+| --- | --- | --- | --- |
+| Forecast | Predicts traffic per cell or area or time period | Research literature, tested mostly on two public data sets from 2013 (R13.1) | Recorded data |
+| Steer to Save Energy | Predicts quiet periods so equipment can power down | Operator trials in China and in the UK (R13.4), (R13.5), cellular standards (R13.2) | Standards and live trials |
+| Steer to Load Balance and Manage Handovers | Predicts load and movement | Cellular standards (R12.2), no published trial result found so far | Standards |
+| Steer to prioritize by application | Recognizes the application and assigns priority handling | One operator trial (R13.4) | Live trial |
+| Steer the route or schedule directly | The model itself makes the decisions | Tested on recorded traffic (R13.6) or in simulation (R15.9). Other unverified live tests mentioned but not published | Recorded data and simulation |
+| Predict and Diagnose Faults | Detect and alert on degrading equipment and suggest root causes | Research, limited by scarce failure data (R14.2), operator trial of root cause diagnosis (R13.4) | Mostly research |
+
+Some cold water: Researchers at a large operator write that the precision of earlier deep learning forecasting models "is insufficient to serve a network scheduling application" (R13.1). And when a university team tested learned control schemes on 63,508 real users, schemes that had done well in simulation struggled to beat a simple rule (R13.7).
+
+### What do the cellular standards say?
+
+The 3rd Generation Partnership Project (3GPP) approved a study of machine learning in the radio access network in September 2020 (R13.2). Release 18, completed in 2024, turned that study into specifications supporting three uses: saving energy, balancing load between cells, and managing handovers. The same release studied machine learning on the radio link itself. For two of the techniques studied there, the group reached no consensus to recommend specification work (R15.10).
+
+ORI's reading: "automated" and "learned" are different claims. Much network automation follows fixed rules, and a statement that a network is run by AI should say which is meant. We do not yet have a source for how much operator automation is rule-based and how much is using machine learning. 
+
+### Beyond cellular
+
+Cellular is where the published machine learning trials are, but it is only one of several networks the Commission oversees. A first-pass best-effort survey ordered by reach suggests that the networks reaching the most households show the least machine learning. Cable broadband and Wi-Fi coordination run mostly on analytics and database rules. The Citizens Broadband Radio Service, often discussed in this council, is small by comparison. It has several hundred thousand radios against several hundred million mobile connections, though most of its radios are rural. 
+
+One automated decision already touches nearly every phone line, and this is the blocking of unwanted calls by "reasonable analytics." The Commission has written rules about the errors, including a process for callers who are wrongly blocked. ORI's reading is that this is a working precedent for regulating what an automated system does without first deciding what kind of model is inside it. 
+
+### What we are looking for and have not yet found
+
+A verified real-world test of a model that makes routing or scheduling decisions itself in a carrier network.
+
+Any published comparison of model performance between rural and urban areas, or between new and old equipment.
+
+A count of people served by the Citizens Broadband Radio Service.
+
+Evidence about machine learning in satellite broadband operations.
+
+### Conclusions
+
+1. Where a model was tested decides what it can be trusted with. The standards body's own evaluation of radio-link models used simulated channels, with a dense urban baseline and no rural scenario. Models trained in one environment and used in another sometimes lost substantial accuracy, and models trained on a mix that included the target environment did not (R15.10).
+2. What a model is told to maximize decides who is served. This is true of rule-based schedulers as well as learned ones. (R15.4) (R15.8)
+3. A model the network depends on is a new way for the network to fail. This connects to ORI's supply-chain paper.
 
 ## Second Clause
 
@@ -101,9 +151,9 @@ ORI's reading: the routing paper illustrates statistical bias, because its synth
 | Result | New design beats old design, inside the simulator | Scheme rankings came out qualitatively different from emulation |
 
 
-One or two papers is not the entire field, but the routing paper is an example of a common practice. The use of synthetic or emulated data to train wireless and wireline networking models is common because of the difficulty of collecting enough diverse labelled data to successfully train a model at all. One or two papers can't represent the field or all network operators, but the survey article "A Survey on Deep Learning for Cellular Traffic Prediction," Intelligent Computing, vol. 3, Article 0054, published January 5, 2024. DOI 10.34133/icomputing.0054 explains that this field lacks cellular traffic prediction benchmarks entirely. This makes developing reliable network models and discerning recommendations more difficult than if standardized benchmarks existed.
+One or two papers is not the entire field, and these two papers tackle different tasks. The routing paper is an example of a common practice. The use of synthetic or emulated data to train wireless and wireline networking models is common because of the difficulty of collecting enough diverse labelled data to successfully train a model at all. A model that learns by trial and error needs somewhere to make bad decisions, and no operator offers a live network for that. For fault detection, real failures are rare and the data that exists is mostly private (R14.2). 
 
-These two papers are different tasks, and one or two papers are not a field. We offer the routing paper as an example of a known pattern, not as a criticism of its authors. There are practical reasons the pattern exists. A model that learns by trial and error needs somewhere to make bad decisions, and no operator offers a live network for that (ORI's reading; source needed). For fault detection, real failures are rare and the data that exists is mostly private [R14.2]. And for cellular traffic prediction specifically, a 2024 survey reports that the field has no common benchmark and that only six publications share their code [R13.1]. Without benchmarks, two claims about model performance cannot be compared, which makes it harder to develop reliable models and harder for this working group to recommend one approach over another.
+And for cellular traffic prediction specifically, a 2024 survey reports that the field has no common benchmark and that only six publications share their code (R13.1). Without benchmarks, two claims about model performance cannot be compared, which makes it harder to develop reliable models and harder for this working group to recommend one approach over another. We offer the routing paper as an example of a known pattern, not as a criticism of its authors. There are practical reasons the patterns exist.
 
 ### What the cellular standards body found when it tested its own models
 
@@ -121,6 +171,7 @@ The study's results, which come from simulations submitted by participating comp
 The study group reached no consensus to recommend channel compression or prediction for specification work. 
 
 No rural setting was evaluated. The words "rural" and "suburban" do not appear in the report. The baseline is dense urban. The others are urban and indoor.
+
 Everything was simulated. The study's method is statistical channel models. Whether field data are needed to assess "robustness in real-world environments" is listed as a matter to discuss, and the Release 19 version of the report is still asking how the group would collect field data and agree on it.
 
 The safety net is untested. The proposed protection is to monitor a model and fall back to non-AI operation when it underperforms. For channel prediction, the report states that "performance monitoring accuracy has not been evaluated." What does "underperformance" mean? 
@@ -128,9 +179,6 @@ The safety net is untested. The proposed protection is to monitor a model and fa
 ORI's reading: the models work where they were trained and can fail where they weren't. Rural America was not in the training set or the test set. This is Math Land again, at the level of the standards themselves.
 
 One participant's overview of the study describes verifying generalization as "an intricate task" and warns that overfitting to standardized test setups may compromise robustness in "real-world environments" (R15.11).
-
-
-
 
 ## Recommendations 
 
