@@ -86,7 +86,7 @@ That gap between what is studied and what is running is the main finding of this
 | --- | --- | --- | --- |
 | Forecast | Predicts traffic per cell or area or time period | Research literature, tested mostly on two public data sets from 2013 (R13.1) | Recorded data |
 | Steer to Save Energy | Predicts quiet periods so equipment can power down | Operator trials in China and in the UK (R13.4), (R13.5), cellular standards (R13.2) | Standards and live trials |
-| Steer to Load Balance and Manage Handovers | Predicts load and movement | Cellular standards (R12.2), no published trial result found so far | Standards |
+| Steer to Load Balance and Manage Handovers | Predicts load and movement | Cellular standards (R13.2), no published trial result found so far | Standards |
 | Steer to prioritize by application | Recognizes the application and assigns priority handling | One operator trial (R13.4) | Live trial |
 | Steer the route or schedule directly | The model itself makes the decisions | Tested on recorded traffic (R13.6) or in simulation (R15.9). Other unverified live tests mentioned but not published | Recorded data and simulation |
 | Predict and Diagnose Faults | Detect and alert on degrading equipment and suggest root causes | Research, limited by scarce failure data (R14.2), operator trial of root cause diagnosis (R13.4) | Mostly research |
