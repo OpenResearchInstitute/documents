@@ -220,7 +220,7 @@ In networks: in one large experiment, slow connections were 14% of viewing time 
 3. Expect monitoring after deployment, not a single test before it. A model that passed its tests should still be watched in service and retested as conditions change.
 
 NIST: deploy monitoring that alerts people when problems appear, and update and recalibrate models on current, representative data (R15.8, pages 27 and 42).
-In networks: the standards body's own study reported that the accuracy of performance monitoring for one class of radio-link models had not been evaluated (R15.10). Model drift is a fact. The world changes around the model, therefore accurate performance monitoring for compliance is necessary. 
+In networks: the standards body's own study reported that the accuracy of performance monitoring for one class of radio-link models had not been evaluated (R15.10). Model drift is a fact. The world changes around the model, therefore accurate performance monitoring for compliance is necessary. In the one field trial of learned load balancing we found, the authors watched dropped connections and service availability while the policy ran, and used those measures to judge that a 57% rise in handovers was acceptable (R15.19).
 
 4. Keep a way to contest an automated decision. People and businesses affected by an automated network decision need a way to report an error and have it corrected.
 
