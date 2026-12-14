@@ -195,8 +195,50 @@ One participant's overview of the study describes verifying generalization as "a
 
 ## Recommendations 
 
+### Version 1: 
+
 1. Adapt your product or service for an AI-aware world.
 2. Center people and the consumer experience. A human-centered approach with AI as an augmentative tool. The people are the point of the communications service. 
 3. Build processes, teams and tools to enable continuous grounded reflection, iteration and improvement. Ad-hoc "human in the loop" added-at-the-last-minute processes and procedues are not "good enough".
 
+### Version 2:
 
+These are provisional. They follow from the evidence in this chapter and from the practices NIST recommends for managing bias in automated systems (R15.8). NIST wrote for all sectors and drew its examples from hiring, lending, and health care. We carefully apply the same practices (NIST:) to networks (In networks:). 
+
+NIST's central advice is that bias cannot be removed once and declared gone. It has to be actively managed over the life of a system, by people who are responsible for it (R15.8). The recommendations below ask the same of machine learning in networks.
+
+1. Ask where it was tested. When a claim about a model's performance in a network comes before the Commission, the claim should state whether the result comes from simulation, from recorded data, or from a live network, and which conditions were included.
+
+NIST: document and communicate the limits of where a model's outputs apply, and take special care when a model trained on one dataset is used on another (R15.8, page 18).
+In networks: the cellular standards body's study of radio-link models used simulated channels and no rural scenario (R15.10). A routing model can look good without ever leaving a simulator (R15.9).
+
+2. Ask for results by group, not only on average. Performance should be reported separately for the users most likely to be poorly served, such as those on slow connections or in rural areas.
+
+NIST: a deployed system may perform differently for different groups, and monitoring should be able to show it (R15.8, pages 42 to 43).
+In networks: in one large experiment, slow connections were 14% of viewing time and 83% of stalls (R13.7). A second experiment reported slow and fast connections separately, which shows it can be done (R15.13). 
+
+3. Expect monitoring after deployment, not a single test before it. A model that passed its tests should still be watched in service and retested as conditions change.
+
+NIST: deploy monitoring that alerts people when problems appear, and update and recalibrate models on current, representative data (R15.8, pages 27 and 42).
+In networks: the standards body's own study reported that the accuracy of performance monitoring for one class of radio-link models had not been evaluated (R15.10). Model drift is a fact. The world changes around the model, therefore accurate performance monitoring for compliance is necessary. 
+
+4. Keep a way to contest an automated decision. People and businesses affected by an automated network decision need a way to report an error and have it corrected.
+
+NIST: feedback channels let users flag wrong or harmful results and seek recourse (R15.8, page 43).
+In networks: the Commission already does this for call blocking, where callers who are wrongly blocked have a process for redress. CHECK: the call-blocking sources (R17) are really good search results only and we don't have a paper for this in hand yet. Essentially, there needs to be a way to appeal an automated decision. 
+
+5. Ask what the system was told to optimize, and who decided. An operator using an automated system to manage traffic should be able to state its objective in plain terms.
+
+NIST: the choice of what a model optimizes can itself carry bias (R15.8, pages 22 to 23). Publishing a system's code is not enough, because the code may show only an innocent-looking goal. What matters is the effect of that goal in context (R15.8, page 29).
+In networks: a scheduler told to maximize total throughput can starve phones with weak signal (R15.4). In the one deployment we found where engineers describe this choice, they set the trade-off between quality and stalls themselves and deployed a version they could read and verify (R15.13).
+
+6. Do not rely only on the builder's own evaluation. Encourage independent tests, shared benchmarks, and published data, so that claims can be compared.
+
+NIST: important design decisions should be open to challenge by people with the standing to change them, and assessments should not be left only to the team that built the system (R15.8, page 46).
+In networks: a published intrusion detector scored an average of 0.282 (on a scale where 1 is perfect) when independent researchers retested it on a campus network (R15.1). Cellular traffic prediction has no common benchmark, and only six publications share their code (R13.1).
+The Commission has a direct interest here. Traces from its own Measuring Broadband America program were used to train one of the learned schemes in the Stanford experiment, and the researchers found those traces differed markedly from what real viewers experienced (R13.7).
+
+7. Treat "a human in the loop" as something to design, not something to add. Human review that is bolted on at the end is not a safeguard.
+
+NIST: human oversight has to account for the ways people themselves introduce or amplify bias, and NIST states that it is still developing guidance on how to do this well (R15.8, page 38).
+This supports the chapter's earlier point that last-minute "human in the loop" procedures are not good enough.
