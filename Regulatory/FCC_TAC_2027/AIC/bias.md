@@ -60,7 +60,7 @@ Example: A scheduler told to maximize total throughput can starve phones with we
 
 Training Bias comes from the selection of and quality of the data used to train the model. A neural network is designed to learn from training data sets. Skewed, incomplete, or unrepresentative data fed into a model creates training bias. The model itself might be well-designed, exhibiting little to no algorithmic bias, and still suffer from training bias. 
 
-Example: Wi-Fi traces used to estimate loss for wired clients overestimates the loss (R15.15). 
+Example: Using Wi-Fi traces to estimate loss for wired clients overestimates the loss (R15.15). 
 
 Confirmation Bias comes from an individual or group repeatedly selecting the algorithmic results that fit specific pre-existing sets of beliefs or goals, and feeding those results back into that or another model. Confirmation bias can appear post-deployment in neural networks. There is a relationship between the objective functions legitimately and authentically chosen to train a model, which is considered to be a positive thing, and confirmation bias, which is considered to be a negative thing. 
 
