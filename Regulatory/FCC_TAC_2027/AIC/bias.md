@@ -54,13 +54,21 @@ Algorithms and AI do not simply reproduce bias, but can amplify stereotypes and 
 
 ## Taxonomy of Bias
 
-Algorithmic Bias comes from the design of the model. Algorithmic bias is the idea that software always reflects the world around it in a way that is neither neutral nor objective, and thus amplifies the distortions, errors, and biases of the people who create and use it. The use of algorithms in our daily life disproportionately affects those who face the greatest disadvantages, especially if they are underrepresented in the training data that was used to create the algorithm. Algorithmic bias comes from how the model is designed, framed, and optimized. For example, a model can be biased due to selection of objective functions that embed assumptions about who is to benefit from traffic over a telecommunications network. A model can have algorithmic bias even when the data is clean. 
+Algorithmic Bias comes from the design of the model. Algorithmic bias is the idea that software always reflects the world around it in a way that is neither neutral nor objective, and thus amplifies the distortions, errors, and biases of the people who create and use it. The use of algorithms in our daily life disproportionately affects those who face the greatest disadvantages, especially if they are underrepresented in the training data that was used to create the algorithm. Algorithmic bias comes from how the model is designed, framed, and optimized. For example, a model can be biased due to selection of objective functions that embed assumptions about who is to benefit from traffic over a telecommunications network. A model can have algorithmic bias even when the data is clean.
+
+Example: A scheduler told to maximize total throughput can starve phones with weak signal (R15.4). 
 
 Training Bias comes from the selection of and quality of the data used to train the model. A neural network is designed to learn from training data sets. Skewed, incomplete, or unrepresentative data fed into a model creates training bias. The model itself might be well-designed, exhibiting little to no algorithmic bias, and still suffer from training bias. 
 
+Example: Wi-Fi traces used to estimate loss for wired clients (R15.15). 
+
 Confirmation Bias comes from an individual or group repeatedly selecting the algorithmic results that fit specific pre-existing sets of beliefs or goals, and feeding those results back into that or another model. Confirmation bias can appear post-deployment in neural networks. There is a relationship between the objective functions legitimately and authentically chosen to train a model, which is considered to be a positive thing, and confirmation bias, which is considered to be a negative thing. 
 
+Example: The earlier algorithm picked a low video quality, so the recorded throughput was low, so the evaluator concludes the network was slow (R15.15). Sending many clients to a server that looked good degrades it for later clients (R15.15). 
+
 Statistical Bias is systematic model errors from overly simple assumptions about the data, the sampling rate, the data type used to represent the values, or a lack of resolution or accuracy in the labeling. A model with little algorithmic and/or little training bias can have statistical bias. Statistical bias alone can cause an otherwise good model to fail. 
+
+Example: Assuming measured throughput doesn't depend on what was sent gives "misleading performance estimates." (R15.15)
 
 ## First Clause
 
@@ -101,7 +109,7 @@ ORI's reading: "automated" and "learned" are different claims. Much network auto
 
 ### Beyond cellular
 
-Cellular is where the published machine learning trials are, but it is only one of several networks the Commission oversees. A first-pass best-effort survey ordered by reach suggests that the networks reaching the most households show the least machine learning. Cable broadband and Wi-Fi coordination run mostly on analytics and database rules. The Citizens Broadband Radio Service, often discussed in this council, is small by comparison. It has several hundred thousand radios against several hundred million mobile connections, though most of its radios are rural. 
+Cellular is where the majority of published machine learning trials are, but it is only one of several networks the Commission oversees. A first-pass best-effort survey ordered by reach suggests that the networks reaching the most households show the least machine learning. Cable broadband and Wi-Fi coordination run mostly on analytics and database rules. The Citizens Broadband Radio Service, often discussed in this council, is small by comparison. It has several hundred thousand radios against several hundred million mobile connections, though most of its radios are rural. 
 
 One automated decision already touches nearly every phone line, and this is the blocking of unwanted calls by "reasonable analytics." The Commission has written rules about the errors, including a process for callers who are wrongly blocked. ORI's reading is that this is a working precedent for regulating what an automated system does without first deciding what kind of model is inside it. 
 
@@ -127,13 +135,11 @@ Evidence about machine learning in satellite broadband operations.
 
 ### Routing Paper Compared to Stanford Streaming Experiment
 
-Two papers illustrate an answer to this question.
-
 Let's consider a Tale of Two Models to illustrate an answer to this question. We have a Routing Paper, "Quality, Reliability, Security and Robustness in Heterogeneous Systems" (Qshine 2018, Ho Chi Minh City, December 3 to 4, 2018), Springer, 2019. DOI 10.1007/978-3-030-14413-5_2. This is a model trained and tested entirely in simulation, or "Math Land". Then, we have the Stanford Streaming Experiment, "Learning in situ: a randomized experiment in video streaming," 17th USENIX Symposium on Networked Systems Design and Implementation (NSDI 20), February 2020, pp. 495–511. This experiment uses real network data. 
 
 Inside a simulator you only have the world you built. If that world has smooth synthetic traffic, your model may never meet a burst. It would be like playing a video game where all your opponents score average damage, never ambush you, and don't work together. The routing paper never leaves that world. Its traffic is generated from formulas, and its new model is compared only with an earlier learned model, not with the ordinary routing that networks use today. It shows that one design beats another in Math Land. It cannot show what either would do for customers.
 
-The Stanford experiment shows what happens when a model does meet customers. Schemes that had done well in simulators and emulators struggled to beat a simple rule on the real Internet. The authors also ran a direct test of the training environment: they took their own winning design, trained it in emulation instead of on live data, and deployed it. They describe its real-world performance as "horrible," though the paper gives no numbers for it. The design was the same. Only the training world changed. That is training bias in its plainest form.
+The Stanford experiment shows what happens when a model does meet customers. Schemes that had done well in simulators and emulators struggled to beat a simple rule on the real Internet. The authors also ran a direct test of the training environment: they took their own winning design, trained it in emulation instead of on live data, and deployed it. They describe its real-world performance as "horrible," though the paper gives no numbers for it. The design was the same. Only the training world changed. That points to training bias, though the authors found it was not the only cause.
 
 The experiment also shows who is harmed. It is the people on slow connections. Connections under 6 megabits per second were 14% of viewing time but 83% of stalls. Only 4% of streams stalled at all. An average over everyone hides the group where nearly all the failures happen.
 
@@ -141,21 +147,24 @@ Finally, it shows how hard harm is to detect. Roughly two stream-years of data a
 
 ORI's reading: the routing paper illustrates statistical bias, because its synthetic traffic rests on simplified assumptions. The Stanford experiment illustrates training bias, because the training world differs from the deployment world, and a measurement problem, because averages and small samples hide the damage.
 
+One or two papers is not the entire field, and these two papers tackle different tasks. The routing paper is an example of a common practice. The use of synthetic or emulated data to train wireless and wireline networking models is common because of the difficulty of collecting enough diverse labelled data to successfully train a model at all. A model that learns by trial and error needs somewhere to make bad decisions, and no operator offers a live network for that. Operators "may be reluctant to carry out real-traffic experiments to avoid disruption" and violations of service agreements (R15.15). For fault detection, real failures are rare and the data that exists is mostly private (R14.2). 
 
-| | Routing paper (R15.9), "MathLand" | Stanford streaming experiment (R13.7) | 
-| --- | --- | --- |
-| Core Task | Choosing routes in a network | Choosing video quality over a network |
-| Where it was Tested | a simulator, one 24-node topology | The live Internet, 38.6 years of video to 63,508 users | 
-| Traffic | Generated from formulas, exponential packet gaps | Whatever real viewers' connections did |
-| Compared Against | One other learned agent | Five schemes, including a simple rule-based one and a simulation-trained learned one |
-| Assignment | not applicable | Randomized and blinded per session |
-| Reported Uncertainty | Mean of 10 runs | Confidence intervals, based on data |
-| Result | New design beats old design, inside the simulator | Scheme rankings came out qualitatively different from emulation |
+### Facebook
 
+Another large test came out differently. Facebook compared a learned policy against its existing hand-built algorithm across more than 30 million video sessions for a week. The learned policy delivered 1.6% higher video quality with slightly fewer stalls, and unlike the Stanford Streaming Experiment, sessions on slow connections improved the most (R15.13). Why? It was trained on recordings from the same service it would run on, not on synthetic traffic. Engineers chose what it should optimize, searching for settings that raised quality without letting stalls get worse. And, what they deployed was not the neural network. They translated it into a simple formula that engineers could read and verify, and accepted a small loss in performance to do so.
 
-One or two papers is not the entire field, and these two papers tackle different tasks. The routing paper is an example of a common practice. The use of synthetic or emulated data to train wireless and wireline networking models is common because of the difficulty of collecting enough diverse labelled data to successfully train a model at all. A model that learns by trial and error needs somewhere to make bad decisions, and no operator offers a live network for that. For fault detection, real failures are rare and the data that exists is mostly private (R14.2). 
+| | Routing paper (R15.9), "MathLand" | Stanford streaming experiment (R13.7) | Facebook video experiment (R15.13) |
+| --- | --- | --- | --- |
+| Core Task | Choosing routes in a network | Choosing video quality over a network | Choosing video quality over a network |
+| Where it was Tested | A simulator, one 24-node topology | The live Internet, 38.6 years of video to 63,508 users | Facebook's production web video service, one week, more than 30 million sessions worldwide |
+| Traffic | Generated from formulas, exponential packet gaps | Whatever real viewers' connections did | Whatever real viewers' connections did, mostly well-connected desktops and laptops |
+| Trained On | The same simulator it was tested in | The winning scheme on data from its own live service; others in simulation or emulation | A simulator replaying more than 100,000 recordings from the production service |
+| Compared Against | One other learned agent | Five schemes, including a simple rule-based one and a simulation-trained learned one | One: the company's existing hand-built algorithm |
+| Assignment | Not applicable | Randomized and blinded per session | An A/B test; the paper does not say how sessions were assigned |
+| Reported Uncertainty | Mean of 10 runs | Confidence intervals, based on data | 95% and 99% confidence intervals, day by day |
+| Result | New design beats old design, inside the simulator | Scheme rankings came out qualitatively different from emulation | Learned policy modestly ahead: 1.6% higher quality, 0.4% fewer stalls, with the largest gains on slow connections. What ran for users was a simple formula fitted to the learned policy, not the neural network |
 
-And for cellular traffic prediction specifically, a 2024 survey reports that the field has no common benchmark and that only six publications share their code (R13.1). Without benchmarks, two claims about model performance cannot be compared, which makes it harder to develop reliable models and harder for this working group to recommend one approach over another. We offer the routing paper as an example of a known pattern, not as a criticism of its authors. There are practical reasons the patterns exist.
+For cellular traffic prediction specifically, a 2024 survey reports that the field has no common benchmark and that only six publications share their code (R13.1). Without benchmarks, two claims about model performance cannot be compared, which makes it harder to develop reliable models and harder for this working group to recommend one approach over another. We offer the routing paper as an example of a known pattern, not as a criticism of its authors. There are practical reasons the patterns exist.
 
 ### What the cellular standards body found when it tested its own models
 
@@ -181,6 +190,8 @@ The safety net is untested. The proposed protection is to monitor a model and fa
 ORI's reading: the models work where they were trained and can fail where they weren't. Rural America was not in the training set or the test set. This is Math Land again, at the level of the standards themselves.
 
 One participant's overview of the study describes verifying generalization as "an intricate task" and warns that overfitting to standardized test setups may compromise robustness in "real-world environments" (R15.11).
+
+
 
 ## Recommendations 
 
