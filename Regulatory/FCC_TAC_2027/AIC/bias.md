@@ -60,11 +60,11 @@ Example: A scheduler told to maximize total throughput can starve phones with we
 
 Training Bias comes from the selection of and quality of the data used to train the model. A neural network is designed to learn from training data sets. Skewed, incomplete, or unrepresentative data fed into a model creates training bias. The model itself might be well-designed, exhibiting little to no algorithmic bias, and still suffer from training bias. 
 
-Example: Wi-Fi traces used to estimate loss for wired clients (R15.15). 
+Example: Wi-Fi traces used to estimate loss for wired clients overestimates the loss (R15.15). 
 
 Confirmation Bias comes from an individual or group repeatedly selecting the algorithmic results that fit specific pre-existing sets of beliefs or goals, and feeding those results back into that or another model. Confirmation bias can appear post-deployment in neural networks. There is a relationship between the objective functions legitimately and authentically chosen to train a model, which is considered to be a positive thing, and confirmation bias, which is considered to be a negative thing. 
 
-Example: The earlier algorithm picked a low video quality, so the recorded throughput was low, so the evaluator concludes the network was slow (R15.15). Sending many clients to a server that looked good degrades it for later clients (R15.15). 
+Example: Sending many clients to a server that looked good degrades it for later clients (R15.15). 
 
 Statistical Bias is systematic model errors from overly simple assumptions about the data, the sampling rate, the data type used to represent the values, or a lack of resolution or accuracy in the labeling. A model with little algorithmic and/or little training bias can have statistical bias. Statistical bias alone can cause an otherwise good model to fail. 
 
@@ -141,7 +141,7 @@ Inside a simulator you only have the world you built. If that world has smooth s
 
 The Stanford experiment shows what happens when a model does meet customers. Schemes that had done well in simulators and emulators struggled to beat a simple rule on the real Internet. The authors also ran a direct test of the training environment: they took their own winning design, trained it in emulation instead of on live data, and deployed it. They describe its real-world performance as "horrible," though the paper gives no numbers for it. The design was the same. Only the training world changed. That points to training bias, though the authors found it was not the only cause.
 
-The experiment also shows who is harmed. It is the people on slow connections. Connections under 6 megabits per second were 14% of viewing time but 83% of stalls. Only 4% of streams stalled at all. An average over everyone hides the group where nearly all the failures happen.
+The experiment also shows where the outcome is decided. It is on slow connections. Connections under 6 megabits per second were 14% of viewing time but 83% of stalls. Only 4% of streams stalled at all. An average over everyone hides the group where nearly all the failures happen.
 
 Finally, it shows how hard harm is to detect. Roughly two stream-years of data are needed to tell apart schemes that differ by 15%. A short trial cannot show that a system does no harm.
 
@@ -151,7 +151,7 @@ One or two papers is not the entire field, and these two papers tackle different
 
 ### Facebook
 
-Another large test came out differently. Facebook compared a learned policy against its existing hand-built algorithm across more than 30 million video sessions for a week. The learned policy delivered 1.6% higher video quality with slightly fewer stalls, and unlike the Stanford Streaming Experiment, sessions on slow connections improved the most (R15.13). Why? It was trained on recordings from the same service it would run on, not on synthetic traffic. Engineers chose what it should optimize, searching for settings that raised quality without letting stalls get worse. And, what they deployed was not the neural network. They translated it into a simple formula that engineers could read and verify, and accepted a small loss in performance to do so.
+Another large test came out differently. Facebook compared a learned policy against its existing hand-built algorithm across more than 30 million video sessions for a week. The learned policy delivered 1.6% higher video quality with slightly fewer stalls, and sessions on its slowest connections improved the most (R15.13). Three things stand out. It was trained on recordings from the same service it would run on, not on synthetic traffic. Engineers chose what it should optimize, searching for settings that raised quality without letting stalls get worse. And, what they deployed was not the neural network. They translated it into a simple formula that engineers could read and verify, and accepted a small loss in performance to do so.
 
 | | Routing paper (R15.9), "MathLand" | Stanford streaming experiment (R13.7) | Facebook video experiment (R15.13) |
 | --- | --- | --- | --- |
