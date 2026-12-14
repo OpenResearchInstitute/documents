@@ -151,7 +151,7 @@ One or two papers is not the entire field, and these two papers tackle different
 
 ### Facebook
 
-Another large test came out differently. Facebook compared a learned policy against its existing hand-built algorithm across more than 30 million video sessions for a week. The learned policy delivered 1.6% higher video quality with slightly fewer stalls, and sessions on its slowest connections improved the most (R15.13). Three things stand out. It was trained on recordings from the same service it would run on, not on synthetic traffic. Engineers chose what it should optimize, searching for settings that raised quality without letting stalls get worse. And, what they deployed was not the neural network. They translated it into a simple formula that engineers could read and verify, and accepted a small loss in performance to do so.
+Another large test came out differently. Facebook compared a learned policy against its existing hand-built algorithm across more than 30 million video sessions for a week. The learned policy delivered 1.6% higher video quality with slightly fewer stalls, and sessions on its slowest connections improved the most (R15.13). In ORI's reading, three things stand out. It was trained on recordings from the same service it would run on, not on synthetic traffic. Engineers chose what it should optimize, searching for settings that raised quality without letting stalls get worse. And, what they deployed was not the neural network. They translated it into a simple formula that engineers could read and verify, and accepted a small loss in performance to do so.
 
 | | Routing paper (R15.9), "MathLand" | Stanford streaming experiment (R13.7) | Facebook video experiment (R15.13) |
 | --- | --- | --- | --- |
